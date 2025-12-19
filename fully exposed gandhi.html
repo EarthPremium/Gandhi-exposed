@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Laboratory of the Soul: Gender, Power, and Gandhi</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-paper: #fdfbf7;
+            --text-main: #2b2b2b;
+            --text-muted: #666;
+            --primary-accent: #8b2e18;
+            /* Brick Red */
+            --secondary-accent: #2c3e50;
+            /* Navy */
+            --border-color: #dcd6cc;
+            --table-header: #efebe4;
+            --sidebar-width: 280px;
+            --max-content-width: 900px;
+            /* Optimal reading width */
+        }
+
+        /* Basic reset to ensure consistent styling */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+            /* Smooth transitions for most properties */
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg-paper);
+            color: var(--text-main);
+            line-height: 1.8;
+            display: flex;
+            min-height: 100vh;
+            /* Ensure full viewport height */
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
+        }
+
+        /* --- SIDEBAR NAVIGATION --- */
+        nav {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #fff;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 40px 20px;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 0.9rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.02);
+            z-index: 100;
+            /* Ensure it's above other content */
+        }
+
+        nav h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-accent);
+            padding-bottom: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav li {
+            margin-bottom: 12px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-accent);
+            transition: color 0.2s;
+            display: block;
+            padding: 8px 0;
+            /* Add some padding for better touch targets */
+            border-left: 3px solid transparent;
+            /* For hover effect */
+        }
+
+        nav a:hover {
+            color: var(--primary-accent);
+            padding-left: 5px;
+            border-left-color: var(--primary-accent);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        main {
+            margin-left: var(--sidebar-width);
+            max-width: var(--max-content-width);
+            padding: 60px 80px;
+            flex: 1;
+            /* Take up remaining space */
+        }
+
+        /* Center content horizontally when it's smaller than the viewport */
+        body {
+            justify-content: flex-start;
+            /* Align items to the start, to respect sidebar */
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-size: 2.8rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: normal;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-accent);
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-accent);
+            margin-top: 2rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            hyphens: auto;
+            /* Enable hyphenation for better text flow */
+        }
+
+        /* --- CITATIONS --- */
+        .cite {
+            font-size: 0.75rem;
+            color: var(--primary-accent);
+            vertical-align: super;
+            text-decoration: none;
+            margin-left: 2px;
+            font-family: sans-serif;
+            opacity: 0.8;
+        }
+
+        /* --- LISTS & QUOTES --- */
+        ul {
+            margin-bottom: 1.5rem;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        blockquote {
+            background: #f9f9f9;
+            border-left: 5px solid var(--primary-accent);
+            margin: 20px 0;
+            padding: 20px;
+            font-style: italic;
+            color: #555;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        /* --- WORKS CITED SECTION --- */
+        .works-cited {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 4px double var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .works-cited li {
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+                /* Stack sidebar and main content */
+                align-items: stretch;
+                /* Ensure full width */
+            }
+
+            nav {
+                position: static;
+                /* No longer fixed */
+                width: 100%;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        /* --- ENHANCEMENTS --- */
+        /* Better link styling */
+        a {
+            color: var(--secondary-accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Add subtle box-shadow to sections for visual separation */
+        section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Keyframes for background animation */
+        @keyframes backgroundShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Apply gradient animation to the body */
+        body {
+            background: linear-gradient(270deg, #f0f0f0, #e0e0e0, #d0d0d0);
+            background-size: 600% 600%;
+            animation: backgroundShift 15s ease infinite;
+        }
+
+        /* Style for code snippets */
+        pre {
+            background-color: #f8f8f8;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 5px;
+            font-family: monospace, sans-serif;
+        }
+
+        /* Add some visual interest to blockquotes */
+        blockquote {
+            background: #f9f9f9;
+            border-left: 5px solid var(--primary-accent);
+            margin: 20px 0;
+            padding: 20px;
+            font-style: italic;
+            color: #555;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Add smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Style for the active link in the navigation */
+        nav a.active {
+            color: var(--primary-accent);
+            font-weight: bold;
+        }
+
+        /* Add a subtle hover effect to sections */
+        section:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        /* Glowing effect for headings */
+        h1,
+        h2,
+        h3 {
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h3>Table of Contents</h3>
+        <ul>
+            <li><a href="#introduction">1. Introduction & Methodology</a></li>
+            <li><a href="#genesis">2. Genesis of an Experimental Life</a></li>
+            <li><a href="#brahmacharya">3. The Vow of Brahmacharya</a></li>
+            <li><a href="#ashram-lab">4. The Ashram as Laboratory</a></li>
+            <li><a href="#sanitation">5. Sanitation & The Ideal Bhangi</a></li>
+            <li><a href="#jeki-manilal">6. The Jeki-Manilal Affair</a></li>
+            <li><a href="#noakhali">7. The Noakhali Crisis & Controversial Experiments</a></li>
+            <li><a href="#dissent">8. Institutional Dissent & Family Dynamics</a></li>
+            <li><a href="#conclusion">9. Conclusion: Ethics and Power</a></li>
+            <li><a href="#references">10. Works Cited</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>The Laboratory of the Soul</h1>
+            <div class="subtitle">Gender, Power, and the Experimental Ethics of Mohandas Gandhi</div>
+            <p style="font-size: larger; text-align: center;">
+                Every great person has their story, filled with both light and shadow. Today, we delve into the life of Mahatma Gandhi, a figure
+                revered for his commitment to non-violence. But beneath the surface lies a narrative that many are unaware of. We're here to
+                uncover some of the lesser-known aspects of Gandhi's life, so let's explore.
+            </p>
+        </header>
+
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>
+                Mohandas Karamchand Gandhi's political and spiritual journey is often viewed through his contributions to Indian independence and
+                non-violent resistance. However, a comprehensive evaluation requires examining his "Experiments with Truth," a methodology
+                aiming to synchronize personal morality with public efficacy. These experiments, from dietary restrictions to celibacy, were based on
+                the belief that private and public lives were inseparable.
+            </p>
+            <p>
+                This exploration delves into Gandhi's experiments, focusing on power dynamics, gender inequalities, controversial celibacy tests, and
+                criticisms from contemporaries and historians.
+            </p>
+        </section>
+
+        <section id="genesis">
+            <h2>Genesis of an Experimental Life</h2>
+            <p>
+                Gandhi's experimental approach was rooted in a scientific mindset, valuing experience and evidence. This began with his own body
+                and domestic life. A pivotal moment occurred in 1885 when his father died as Gandhi was with his wife, Kasturba, leading him to
+                associate sexual desire with dereliction and betrayal.
+            </p>
+            <p>
+                His transition to brahmacharya (celibacy) wasn't mere guilt but a strategic choice to conserve vital energy for social service. In 1906,
+                he publicly vowed celibacy in South Africa, believing family obligations hindered full devotion to the public cause. This vow, taken
+                without Kasturba's consent, highlighted the power dynamics in his experiments.
+            </p>
+        </section>
+
+        <section id="brahmacharya">
+            <h2>The Vow of Brahmacharya</h2>
+            <p>
+                Gandhi's definition of brahmacharya evolved beyond abstinence into a holistic discipline controlling thought, word, and deed. Over
+                time, it transformed from initial restraint in early marriage to a formal vow in South Africa, institutional celibacy in his ashrams,
+                and experimental testing in his later years. Each phase had its objectives, from managing guilt to conserving energy and validating
+                spiritual power.
+            </p>
+        </section>
+
+        <section id="ashram-lab">
+            <h2>The Ashram as a Socio-Biological Laboratory</h2>
+            <p>
+                Gandhi's ashrams, like Phoenix and Tolstoy Farm, were controlled environments for his experiments, designed to forge a new Indian
+                identity. He exerted absolute authority, implementing strict rules affecting all aspects of ashram life. A key social experiment was
+                breaking caste barriers through shared manual labor, especially cleaning latrines.
+            </p>
+            <p>
+                He saw sanitation as spiritually and politically vital, more important than independence. However, this often led to gendered
+                conflicts, such as Kasturba's refusal to clean a "lower" caste guest's latrine bucket, resulting in Gandhi's attempt to evict her. This
+                displayed patriarchal power and the recurring theme of women's submission to Gandhi's radical vision.
+            </p>
+        </section>
+
+        <section id="sanitation">
+            <h2>Sanitation and the Ideal Bhangi</h2>
+            <p>
+                Gandhi's concept of the "Ideal Bhangi" (scavenger) aimed to reframe the caste system using spiritual metaphors. In 1936, he
+                suggested scavengers were "Brahmin par excellence" for performing a mother-like service to society. While intended to uplift
+                the "untouchable" community, critics like B.R. Ambedkar argued this romanticized systemic oppression rather than advocating for
+                structural change.
+            </p>
+        </section>
+
+        <section id="jeki-manilal">
+            <h2>The Jeki-Manilal Affair</h2>
+            <p>
+                A significant event in Gandhi's power dynamics was the 1913-1914 affair involving his son, Manilal, and Jayakunwar (Jeki). Gandhi
+                arranged Jeki's marriage, but she and Manilal had a relationship Gandhi deemed a "lapse." His response reflected collective
+                responsibility: he fasted for two weeks and insisted Jeki cut her hair, justified as removing "temptation."
+            </p>
+            <p>
+                However, this gendered punishment, altering the woman's appearance by patriarchal command, revealed inequality in Gandhi's
+                experimental justice. This atonement mechanism led to his later use of young women to test his brahmacharya.
+            </p>
+        </section>
+
+        <section id="noakhali">
+            <h2>The Noakhali Crisis &amp; Controversial Experiments</h2>
+            <p>
+                During the communal riots of 1946-1947 in Noakhali, Gandhi believed his non-violence failed due to his own imperfections. He
+                hypothesized becoming a "perfect celibate" would increase his spiritual power to stop the violence. To test this, he slept naked
+                with his grandnieces, defining a true brahmachari as unaffected by naked women.
+            </p>
+            <p>
+                These experiments were framed as a "yajna" (ritual sacrifice) for the nation's salvation. While meant to be transparent, they
+                caused angst and secrecy within his inner circle. Consent was questionable, given Gandhi's authority, with Manu Gandhi viewing
+                him as a maternal figure and seeing sleeping with him as an "ultimate test."
+            </p>
+        </section>
+
+        <section id="dissent">
+            <h2>Institutional Dissent and Family Dynamics</h2>
+            <p>
+                The celibacy experiments caused a near-collapse of Gandhi's institutional support. Nirmal Kumar Bose and Sardar Vallabhbhai Patel
+                expressed disapproval. Critics saw Gandhi as confusing adharma with dharma, with contemporaries like C.P. Ramaswami Iyer viewing
+                his actions as those of a "semi-repressed sex maniac."
+            </p>
+            <p>
+                Gandhi's control extended to family, distrusting Western education and forbidding his sons from attending university. This denial was
+                a tool of control, with his son Ramdas blaming Gandhi for his lack of training.
+            </p>
+        </section>
+
+        <section id="conclusion">
+            <h2>Conclusion: Ethics and Power</h2>
+            <p>
+                Gandhi's experiments reveal a complex interplay between spiritual pursuit and charismatic power. His journey from traditional celibacy
+                to radical experiments in Noakhali was driven by a belief in linking individual purity and national destiny. The documented
+                criticisms—Nehru's alarm, Patel's charge of "adharma," and the trauma experienced by his sons—counter the image of the selfless
+                Mahatma.
+            </p>
+            <p>
+                While his practices had noble intentions, the power dynamics within his ashrams and manipulation of gender archetypes highlight the
+                dangers of a leader using followers' bodies as a laboratory. Gandhi's life demonstrates how merging private and public spheres,
+                while potent for mobilization, can suppress individuals for a collective truth.
+            </p>
+        </section>
+
+        <section id="references" class="works-cited">
+            <h2>Works Cited</h2>
+            <ol>
+                <li>in what ways and to what extent was Gandhi's life dominated by his views on sex and sexuality, <a
+                        href="https://files.core.ac.uk/download/pdf/162675363.pdf">https://files.core.ac.uk/download/pdf/162675363.pdf</a></li>
+                <li>GANDHI'S EXPERIMENTS WITH HEALTH - PMC - NIH, <a
+                        href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6515737/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6515737/</a></li>
+                <li>Gandhi and His Ashrams - MKGandhi.org, <a
+                        href="https://www.mkgandhi.org/ebks/Gandhi_and_his_Ashrams.pdf">https://www.mkgandhi.org/ebks/Gandhi_and_his_Ashrams.pdf</a></li>
+                <li>Experiments With Gandhi - Little India, <a
+                        href="https://littleindia.com/experiments-with-gandhi/">https://littleindia.com/experiments-with-gandhi/</a></li>
+                <li>How would Gandhi's celibacy tests with naked women be seen, <a
+                        href="https://www.theguardian.com/commentisfree/2018/oct/01/gandhi-celibacy-test-naked-women">https://www.theguardian.com/commentisfree/2018/oct/01/gandhi-celibacy-test-naked-women</a></li>
+                <li>What is the story of Gandhiji harassing women sexually? Is it true? What is the whole story? - Quora, <a
+                        href="https://www.quora.com/What-is-the-story-of-Gandhiji-harassing-women-sexually-Is-it-true-What-is-the-whole-story">https://www.quora.com/What-is-the-story-of-Gandhiji-harassing-women-sexually-Is-it-true-What-is-the-whole-story</a></li>
+                <li>Mohandas Gandhi's Celibacy Experiments | IndiaFacts, <a
+                        href="https://indiafacts.org/mohandas-gandhis-celibacy-experiments/">https://indiafacts.org/mohandas-gandhis-celibacy-experiments/</a></li>
+                <li>Nakedness, Nonviolence, and Brahmacharya: Gandhi's ..., <a
+                        href="https://lohiatoday.com/wp-content/uploads/2020/08/nakednessnonviolencejrlhistsexuality-1.pdf">https://lohiatoday.com/wp-content/uploads/2020/08/nakednessnonviolencejrlhistsexuality-1.pdf</a></li>
+                <li>Gandhi and his Apostles By Ved Mehta Reviewed by Garry Victor Hill, <a
+                        href="https://garryvictorhill.com/pdf/Gandhi%20and%20his%20Apostles.pdf">https://garryvictorhill.com/pdf/Gandhi%20and%20his%20Apostles.pdf</a></li>
+                <li>Married to the mahatma: The predicament of Kasturba Gandhi, <a
+                        href="https://jan.ucc.nau.edu/~sj6/Tarlo%20Married%20to%20the%20mahatma%20The%20predicament%20of%20Kasturba%20Gandhi%201997.pdf">https://jan.ucc.nau.edu/~sj6/Tarlo%20Married%20to%20the%20mahatma%20The%20predicament%20of%20Kasturba%20Gandhi%201997.pdf</a></li>
+                <li>Gandhi's Experiments with Truth - Part II - Weldon Turner, <a
+                        href="https://www.weldonturner.com/gandhis-experiments-with-truth-part-2/">https://www.weldonturner.com/gandhis-experiments-with-truth-part-2/</a></li>
+                <li>Mahatma Gandhi and his Bizarre S*x Experiments | Full Documentary - YouTube, <a
+                        href="https://www.youtube.com/watch?v=ljdWV8sH-EU">https://www.youtube.com/watch?v=ljdWV8sH-EU</a></li>
+                <li>A Political History of Hygiene, <a
+                        href="https://openthemagazine.com/voices/a-political-history-of-hygiene">https://openthemagazine.com/voices/a-political-history-of-hygiene</a></li>
+                <li>Importance of Gandhian thoughts about Cleanliness | Gandhi's Views | Articles on and by Mahatma Gandhi, <a
+                        href="https://www.mkgandhi.org/articles/gandhian-thoughts-about-cleanliness.php">https://www.mkgandhi.org/articles/gandhian-thoughts-about-cleanliness.php</a></li>
+                <li>On the Concept of Benign Fake Prestige - Brill, <a
+                        href="https://brill.com/display/book/9783846768198/BP000017.pdf">https://brill.com/display/book/9783846768198/BP000017.pdf</a></li>
+                <li>Kasturba, the force behind the Mahatma - The Tribune, <a
+                        href="https://www.tribuneindia.com/news/comment/kasturba-the-force-behind-the-mahatma-45293/">https://www.tribuneindia.com/news/comment/kasturba-the-force-behind-the-mahatma-45293/</a></li>
+                <li>Personhood and Ideal Bhangi. - IJCRT.org, <a
+                        href="https://ijcrt.org/papers/IJCRT1135642.pdf">https://ijcrt.org/papers/IJCRT1135642.pdf</a></li>
+                <li>The Ideal Bhangi, <a
+                        href="https://franpritchett.com/00ambedkar/timeline/graphics/txt_gandhi_1936_bhangis.pdf">https://franpritchett.com/00ambedkar/timeline/graphics/txt_gandhi_1936_bhangis.pdf</a></li>
+                <li>Gandhian View on Untouchability - IJHSSM.org, <a
+                        href="https://ijhssm.org/issue_dcp/Gandhian%20View%20on%20Untouchability.pdf">https://ijhssm.org/issue_dcp/Gandhian%20View%20on%20Untouchability.pdf</a></li>
+                <li>Nirmal Kumar Bose | Gandhi Now - WordPress.com, <a
+                        href="https://gandhinow.wordpress.com/tag/nirmal-kumar-bose/">https://gandhinow.wordpress.com/tag/nirmal-kumar-bose/</a></li>
+                <li>Kasturba Gandhi - An Embodiment of Empowerment, <a
+                        href="https://gsnmumbai.org/pdf/kasturba-book.pdf">https://gsnmumbai.org/pdf/kasturba-book.pdf</a></li>
+                <li>Gandhi: A Sexually Repressed Pervert? - Madras Courier, <a
+                        href="https://madrascourier.com/biography/gandhi-a-sexually-repressed-pervert/">https://madrascourier.com/biography/gandhi-a-sexually-repressed-pervert/</a></li>
+                <li>My Days with Gandhi - Nirmal Kumar Bose - Google Books, <a
+                        href="https://books.google.com/books/about/My_Days_with_Gandhi.html?id=mSZCoC8U24cC">s.google.com/books/about/My_Days_with_Gandhi.html?id=mSZCoC8U24cC</a></li>
+                <li>'Mahatma Gandhi and His Apostles': An American Journalist in Search of Gandhi's Influence, <a
+                        href="http://contrarianworld.blogspot.com/2017/07/mahatma-gandhi-and-his-apostles.html">http://contrarianworld.blogspot.com/2017/07/mahatma-gandhi-and-his-apostles.html</a></li>
+                <li>Mahatma Gandhi and His Apostles, by Ved Mehta - Philo on Books, <a
+                        href="https://philoonbooks.wordpress.com/2015/06/11/mahatma-gandhi-and-his-apostles-by-ved-mehta/">https://philoonbooks.wordpress.com/2015/06/11/mahatma-gandhi-and-his-apostles-by-ved-mehta/</a></li>
+                <li>Gandhi: A Spiritual Biography 9780300187380 - DOKUMEN.PUB, <a
+                        href="https://dokumen.pub/gandhi-a-spiritual-biography-9780300187380.html">https://dokumen.pub/gandhi-a-spiritual-biography-9780300187380.html</a></li>
+                <li>Gandhi by Jad Adams | Incredible books from Quercus Books, <a
+                        href="https://www.quercusbooks.co.uk/titles/jad-adams/gandhi/9780857388728/">https://www.quercusbooks.co.uk/titles/jad-adams/gandhi/9780857388728/</a></li>
+                <li>Gandhi: Naked Ambition by Jad Adams - Book Outlet, <a
+                        href="https://bookoutlet.com/book/gandhi-naked-ambition/adams-jad/9780857381613B">https://bookoutlet.com/book/gandhi-naked-ambition/adams-jad/9780857381613B</a></li>
+                <li>Gandhi: Naked Ambition book by Jad Adams - ThriftBooks, <a
+                        href="https://www.thriftbooks.com/w/gandhi-naked-ambition_jad-adams/1244514/">https://www.thriftbooks.com/w/gandhi-naked-ambition_jad-adams/1244514/</a></li>
+                <li>1. LETTER TO K. S. RAMABHADRA AYYAR 2. LETTER TO SURENDRA MOHAN BHATTACHARYA, <a
+                        href="http://library.bjp.org:8080/jspui/bitstream/123456789/631/1/THE%20COLLECTED%20WORKS%20OF%20MAHATMA%20GANDHI%20-%20VOL%20%2860%29.PDF">http://library.bjp.org:8080/jspui/bitstream/123456789/631/1/THE%20COLLECTED%20WORKS%20OF%20MAHATMA%20GANDHI%20-%20VOL%20%2860%29.PDF</a>
+                </li>
+                <li>Gandhi - Collected Works Vol 94 | PDF | Mahatma Gandhi | Muhammad Ali Jinnah - Scribd, <a
+                        href="https://www.scribd.com/document/11147153/gandhi-collected-works-vol-94">https://www.scribd.com/document/11147153/gandhi-collected-works-vol-94</a></li>
+                <li>Gandhi - Collected Works Vol 93 | PDF | Mahatma Gandhi | Hindu - Scribd, <a
+                        href="https://www.scribd.com/document/11147048/gandhi-collected-works-vol-93">https://www.scribd.com/document/11147048/gandhi-collected-works-vol-93</a></li>
+                <li>1. LETTER TO AMRIT KAUR 2. LETTER TO SUSHILA NAYYAR - BJP e-Library, <a
+                        href="https://library.bjp.org/jspui/bitstream/123456789/301/83/VOL078.PDF">https://library.bjp.org/jspui/bitstream/123456789/301/83/VOL078.PDF</a></li>
+                <li>Landless labour and Harijans | The Voice of Truth | The Selected Works of Mahatma Gandhi, <a
+                        href="https://www.mkgandhi.org/voiceoftruth/landlesslabourandharijans.php">https://www.mkgandhi.org/voiceoftruth/landlesslabourandharijans.php</a></li>
+            </ol>
+        </section>
+
+    </main>
+
+</body>
+
+</html> 
